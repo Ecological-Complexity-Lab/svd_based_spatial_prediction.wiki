@@ -1,0 +1,1 @@
+This wiki and repository accompany the paper "Predicting missing ecological interactions across space using latent patterns in network structure". The paper is still in the process of writing.
