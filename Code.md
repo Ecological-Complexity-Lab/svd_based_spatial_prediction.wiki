@@ -35,7 +35,7 @@ This script handles a sensitivity analysis to check the combined effect of diffe
 
 
 ### Output
-plot: boxplot to visualize f1s for each 
+plot: boxplot to visualize f1s for each lambda and K tested. not saved in a new file.
 
 ***
 
