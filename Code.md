@@ -69,8 +69,6 @@ This script contains the code to compare prediction quality when using the entir
 ### Input
 emln dataset no. 60: dataset of plant-pollinator interactions collected in the canary islands that was archived in the emln R package. used to build the layers of the network.
 
-`data/distance_between_sites_canary.csv`: used to calculate correlations in the analysis. Taken from the paper that collected the data.
-
 ### Output
 results: correlation results and plotting, but isn't saved in a separated file.
 
