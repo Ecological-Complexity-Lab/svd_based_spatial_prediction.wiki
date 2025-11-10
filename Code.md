@@ -79,7 +79,6 @@ emln dataset no. 60: dataset of plant-pollinator interactions collected in the c
 `cor_plot_site_dif_f1.pdf`: figure S5 \
 `nnse_f1_scales.pdf`: figure S1 \
 
-
 ***
 
 ## subset_analysis_comparison.R
@@ -91,6 +90,9 @@ This script contains the code to compare prediction quality when using the entir
 emln dataset no. 60: dataset of plant-pollinator interactions collected in the canary islands that was archived in the emln R package. used to build the layers of the network.
 
 ### Output
-results: correlation results and plotting, but isn't saved in a separated file.
+`results/predictions_island_scale.rds`: The results of the link prediction, on the island scale (only if it didn't exist already).
+
+**Plots:** \
+`subset_analysis.pdf`: figure 2a,b \
 
 ***
