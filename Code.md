@@ -93,6 +93,6 @@ emln dataset no. 60: dataset of plant-pollinator interactions collected in the c
 `results/predictions_island_scale.rds`: The results of the link prediction, on the island scale (only if it didn't exist already).
 
 **Plots:** \
-`subset_analysis.pdf`: figure 2a,b \
+`subset_analysis.pdf`: figure 2a,b 
 
 ***
