@@ -21,7 +21,20 @@ emln dataset no. 60: dataset of plant-pollinator interactions collected in the c
 ### Output
 `results/predictions_island_scale.rds`: The results of the link prediction. used for further analysis in the same scripts as well as in other scripts
 
-other results: correlation results and plotting, that doesn't produce a separated file.
+**Plots:** \
+`results/paper_figs/optimal_threshold.pdf`: figure S8 \
+`results/paper_figs/predicted_original.pdf`: figure S10 \
+`results/paper_figs/pr_roc.pdf`: figure S9 \
+`results/paper_figs/hist_f1a_legend_bottom.pdf`: figure 2b \
+`results/paper_figs/netsize_f1_nnse.pdf`: figure S13 \
+`netdensity_f1_nnse.pdf`: figure S5 \
+`degree_unobserved_links.pdf`: figure 3c \
+`map_missing_links.pdf`: figure 3a  \
+`map_missing_links_diags_offs.pdf`: figure S11 \
+`pie_chart.pdf`: figure 3b \
+`island_heatmap_f1.pdf`: figure 2c \
+`degree_occurrence.pdf`: figure S12 \
+`results/paper_figs/isl_jaccard_distance.pdf`: figure 4 \
 
 ***
 
@@ -57,7 +70,15 @@ emln dataset no. 60: dataset of plant-pollinator interactions collected in the c
 ### Output
 `results/predictions_site_scale.rds`: The results of the link prediction, but this time, site scale. 
 
-other results: correlation results and plotting, isn't saved in a separated file.
+**Plots:** \
+`hist_f1_site.pdf`: figure S3 \
+`site_netsize_f1_nnse.pdf`: figure S6 \
+`site_netdensity_f1_nnse.pdf`: figure S7 \
+`site_heatmap_f1.pdf`: figure S2 \
+`jaccard_site_f1.pdf`: figure S4 \
+`cor_plot_site_dif_f1.pdf`: figure S5 \
+`nnse_f1_scales.pdf`: figure S1 \
+
 
 ***
 
