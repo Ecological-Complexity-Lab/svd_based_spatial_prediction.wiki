@@ -1,6 +1,10 @@
 The code used to produce the results presented in the paper.
 All the code files are located in this repository under a folder with the same name.
 
+# How to run the code:
+
+Open the R project file (softimpute.Rproj) in the main repository folder. This will automatically set the working directory so the scripts run properly. From there, you can run the relevant scripts to reproduce the results.
+
 # Scripts:
 
 ## Abramov_et_al_spatial_prediction_analysis.R
