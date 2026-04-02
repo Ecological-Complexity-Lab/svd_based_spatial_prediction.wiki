@@ -51,58 +51,116 @@ emln dataset no. 60: dataset of plant-pollinator interactions collected in the c
 ## k_swap.R
 
 ### Description
-This script handles a sensitivity analysis to check the combined effect of different Ks and lambdas.
+Sensitivity analysis examining how the choice of the maximum number of latent dimensions (k) and regularization parameter (lambda) affects predictive performance.
 
 ### Input
-`results/predictions_island_scale.rds`: The predictions found by `Abramov_et_al_spatial_prediction_analysis.R` script 
-
+`results/predictions_island_scale.rds`: island-scale predictions from `Abramov_et_al_spatial_prediction_analysis.R`.
 
 ### Output
-plot: boxplot to visualize f1s for each lambda and K tested. not saved in a new file.
-
+**Plots** (saved to `results/paper_figs/`):
+  
+  | File | Figure |
+  |------|--------|
+  | `k_overall_sensitivity_v2.pdf` | Fig. S8 |
+  
 ***
 
 ## site_scale_spatial_prediction_analysis.R
 
 ### Description
-This script contains the code for site scale analysis.
+This script applies the same SVD-based link prediction pipeline at the site scale (finer spatial resolution within islands) and compares predictive performance across scales.
 It contains:
-1. Island-scale prediction.
-2. Jaccard analysis
-3. Distance decay
-4. ecological inference
+1. Site-scale link prediction.
+2. Evaluation of predictive performance (based on binary and weighted metrics)
+3. Ecological inference, including distance decay analysis
 
 ### Input
-emln dataset no. 60: dataset of plant-pollinator interactions collected in the canary islands that was archived in the emln R package. used to build the layers of the network.
+`emln` dataset no. 60: plant–pollinator interactions from the Canary Islands, archived in the `emln` R package.
 
-`data/distance_between_sites_canary.csv`: used to calculate correlations in the analysis. Taken from the paper that collected the data.
+`data/distance_between_sites_canary.csv`: geographic distances between sites (from the original publication).
 
 ### Output
-`results/predictions_site_scale.rds`: The results of the link prediction, but this time, site scale. 
+`results/predictions_site_scale.rds`: link prediction results at site scale.
 
-**Plots:** \
-`hist_f1_site.pdf`: figure S3 \
-`site_netsize_f1_nnse.pdf`: figure S6 \
-`site_netdensity_f1_nnse.pdf`: figure S7 \
-`site_heatmap_f1.pdf`: figure S2 \
-`jaccard_site_f1.pdf`: figure S4 \
-`cor_plot_site_dif_f1.pdf`: figure S5 \
-`nnse_f1_scales.pdf`: figure S1 \
+**Plots** (saved to `results/paper_figs/`):
+  
+  | File | Figure |
+  |------|--------|
+  | `nnse_f05_scales.pdf` | Fig. S1 |
+  | `site_heatmap_f05.pdf` | Fig. S2 |
+  | `hist_f05_site.pdf` | Fig. S3 |
+  | `jaccard_site_f05.pdf` | Fig. S4 |
+  | `cor_plot_site_dif_f05.pdf` | Fig. S5 |
+  | `site_netsize_f05_nnse.pdf` | Fig. S6 |
+  | `site_netdensity_f05_nnse.pdf` | Fig. S7 |
 
 ***
 
 ## subset_analysis_comparison.R
 
 ### Description
-This script contains the code to compare prediction quality when using the entire species pools of A and P for prediction vs. prediction done based on subsetting only the species they share.
+This script compares prediction quality when using the full species pools of auxiliary (A) and target (P) networks versus subsetting to only the species they share. Results form panels a and b of Fig. 2.
 
 ### Input
-emln dataset no. 60: dataset of plant-pollinator interactions collected in the canary islands that was archived in the emln R package. used to build the layers of the network.
+`emln` dataset no. 60: plant–pollinator interactions from the Canary Islands, archived in the `emln` R package.
+
+`results/predictions_island_scale.rds`: island-scale predictions from `Abramov_et_al_spatial_prediction_analysis.R` (loaded if already exists).
 
 ### Output
-`results/predictions_island_scale.rds`: The results of the link prediction, on the island scale (only if it didn't exist already).
+**Plots** (saved to `results/paper_figs/`):
+  
+  | File | Figure |
+  |------|--------|
+  | `island_subset_f05.pdf` | Fig. 2a |
+  | `island_subset_nnse.pdf` | Fig. 2b |
+  
+***
 
-**Plots:** \
-`subset_analysis.pdf`: figure 2a,b 
+  ## alternative_link_withholding_strategies.R
+  
+  ### Description
+This script examines three alternatives to the random link withholding strategy used in the main code:
+1. **Positive degree effect**: generalist species (high degree) are preferentially withheld.
+2. **Negative degree effect**: specialist species (low degree) are preferentially withheld.
+3. **Class-imbalance-preserving**: links and non-links are withheld proportionally to their prevalence.
 
+For each strategy, the optimal classification threshold is selected data-adaptively by maximising the mean F0.5 score, matching the approach in the main analysis.
+
+### Input
+`emln` dataset no. 60: plant–pollinator interactions from the Canary Islands, archived in the `emln` R package.
+
+### Output
+**Plots** (saved to `results/paper_figs/`):
+  
+  | File | Figure |
+  |------|--------|
+  | `fig_imbalance_pr_roc.pdf` | Fig. S9 |
+  | `island_heatmap_degree_holdout_combined.pdf` | Fig. S10 |
+
+***
+
+## temporal_analysis_clean_version.R
+  
+### Description
+This script applies the SVD-based link prediction framework to a temporal host–parasite network, treating different sampling years as network layers. It demonstrates the generalisability of the framework beyond spatial plant–pollinator systems. It contains:
+1. Year-scale link prediction using SVD (softImpute)
+2. Threshold selection for binary classification
+3. Non-thresholded evaluation (ROC-AUC, PR-AUC)
+4. Mapping of potential missing host–parasite interactions
+5. Temporal distance decay analysis
+
+### Input
+`data/41559_2017_BFs415590170101_MOESM36_ESM.xlsx`: host–parasite interaction data across years. Source: Krasnov et al. (2010), archived on Dryad.
+
+### Output
+`results/hp_analysis/predictions_year_scale.rds`: link prediction results across years. Computed on first run and reloaded on subsequent runs.
+
+**Plots** (saved to `results/hp_analysis/paper_figs/`):
+  
+  | File | Figure |
+  |------|--------|
+  | `pr_roc_host_parasite.pdf` | Fig. S20 |
+  | `map_missing_links_host_parasite.pdf` | Fig. S21 |
+  | `year_jaccard_distance.pdf` | Fig. S22 |
+  
 ***
