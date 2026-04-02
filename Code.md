@@ -3,42 +3,48 @@ All the code files are located in this repository under a folder with the same n
 
 # How to run the code:
 
-Open the R project file (softimpute.Rproj) in the main repository folder. This will automatically set the working directory so the scripts run properly. From there, you can run the relevant scripts to reproduce the results.
+Open the R project file (softimpute.Rproj) in the main repository folder. This will automatically set the working directory so the scripts run properly. From there, you can run the relevant scripts to reproduce the results. All scripts source code/common.R, which defines shared parameters, themes, and utility functions.
 
-# Scripts:
+# Scripts
 
 ## Abramov_et_al_spatial_prediction_analysis.R
 
 ### Description
 This script contains the main code producing the results in the paper.
 It contains:
-1. Island-scale prediction.
-2. Jaccard analysis
-3. Distance decay
-4. Correlations
+1. Island-scale prediction based on SVD
+2. Evaluation of predictive performance (based on binary and weighted metrics)
+3. Ecological inference, including distance decay analysis
+4. Visualizations of existing and potential missing links
 
 ### Input
-emln dataset no. 60: dataset of plant-pollinator interactions collected in the canary islands that was archived in the emln R package. used to build the layers of the network.
+emln dataset no. 60: dataset of plant-pollinator interactions collected in the canary islands, archived in the `emln` R package. Used to build the layers of the network.
 
-`data/distance_between_sites_canary.csv`: used to calculate correlations in the analysis. Taken from the paper that collected the data.
+`data/distance_between_sites_canary.csv`: geographic distances between sites, used for distance-decay analysis. Taken from the original data publication.
 
 ### Output
-`results/predictions_island_scale.rds`: The results of the link prediction. used for further analysis in the same scripts as well as in other scripts
+`results/predictions_island_scale.rds`: the results of the link prediction. Used for further analysis in the same scripts as well as in other scripts
 
-**Plots:** \
-`results/paper_figs/optimal_threshold.pdf`: figure S8 \
-`results/paper_figs/predicted_original.pdf`: figure S10 \
-`results/paper_figs/pr_roc.pdf`: figure S9 \
-`results/paper_figs/hist_f1a_legend_bottom.pdf`: figure 2b \
-`results/paper_figs/netsize_f1_nnse.pdf`: figure S13 \
-`netdensity_f1_nnse.pdf`: figure S5 \
-`degree_unobserved_links.pdf`: figure 3c \
-`map_missing_links.pdf`: figure 3a  \
-`map_missing_links_diags_offs.pdf`: figure S11 \
-`pie_chart.pdf`: figure 3b \
-`island_heatmap_f1.pdf`: figure 2c \
-`degree_occurrence.pdf`: figure S12 \
-`results/paper_figs/isl_jaccard_distance.pdf`: figure 4 \
+**Plots** (saved to `results/paper_figs/`):
+  
+  | File | Figure |
+  |------|--------|
+  | `island_heatmap_f05.pdf` | Fig. 2c |
+  | `hist_f05a_legend_bottom.pdf` | Fig. 2d |
+  | `missing_interactions_degree2.pdf` | Fig. 3 (composite: panels a, b, c) |
+  | `map_missing_links_merged.pdf` | Fig. 3a (individual panel) |
+  | `pie_chart.pdf` | Fig. 3b (individual panel) |
+  | `degree_unobserved_links.pdf` | Fig. 3c (individual panel) |
+  | `isl_jaccard_distance.pdf` | Fig. 4 |
+  | `pr_roc.pdf` | Fig. S11 |
+  | `roc_curve.pdf` | Fig. S12 |
+  | `predicted_original.png` | Fig. S13 |
+  | `degree_occurrence.pdf` | Fig. S14 |
+  | `local_degree_predicted_links.pdf` | Fig. S15 |
+  | `degree_binning.pdf` | Fig. S16 |
+  | `plant_island_degree.pdf` | Fig. S17 |
+  | `netdensity_f05_nnse.pdf` | Fig. S18 |
+  | `netsize_f05_nnse.pdf` | Fig. S19 |
 
 ***
 
