@@ -1,9 +1,30 @@
-The data used in the paper comes from the paper by [Trøjelsgaard 2015](http://pjordanolab.ebd.csic.es/pdfs/Tr%C3%B8jelsgaard_etal_2015_PRSB.pdf), and accessed in the analyzing code:
+The data used in the paper comes from two case studies.
+
+***
+
+## Main Case study: Plant–pollinator networks across the Canary Islands
+  
+Data from [Trøjelsgaard et al. 2015](http://pjordanolab.ebd.csic.es/pdfs/Tr%C3%B8jelsgaard_etal_2015_PRSB.pdf), accessed in the main analysis, site-scale, and subset analysis scripts.
 
 ### 1. Interaction networks
-This data contains the count of observations for each plant-pollinator interaction in a given site. \
-this dataset is not saved in this repo, as it is loaded using the emln R package data interface.
+Count of observations for each plant–pollinator interaction recorded at a given site. The dataset is not saved in this repository: it is loaded directly using the `emln` R package data interface (dataset no. 60).
 
 ### 2. distance_between_sites_canary.csv
-Data taken directly from the paper mantioned above, detailing the distance between each pair of sites in the study, in meters.
+Geographic distances (in meters) between each pair of sites in the study. Taken directly from the paper cited above.
 
+**File:** `data/distance_between_sites_canary.csv`
+
+**Source:** [Dryad](https://datadryad.org/dataset/doi:10.5061/dryad.76173)
+
+***
+
+## Additional case study: Temporal host–parasite networks
+  
+Data from [Krasnov et al. 2010](https://doi.org/10.1111/j.1600-0706.2009.17902.x), accessed in the temporal host–parasite analysis script.
+
+### 1. 41559_2017_BFs415590170101_MOESM36_ESM.xlsx
+Host–parasite interaction data recording the number of parasite individuals collected from each host species across multiple sampling years. Each row represents one host individual, and columns represent parasite species. Used to construct year-specific interaction matrices.
+
+**File:** `data/41559_2017_BFs415590170101_MOESM36_ESM.xlsx`
+
+**Source:** [Dryad](https://datadryad.org/dataset/doi:10.5061/dryad.d3d36)
