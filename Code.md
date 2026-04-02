@@ -1,7 +1,7 @@
 The code used to produce the results presented in the paper.
 All the code files are located in this repository under a folder with the same name.
 
-# How to run the code:
+# How to run the code
 
 Open the R project file (softimpute.Rproj) in the main repository folder. This will automatically set the working directory so the scripts run properly. From there, you can run the relevant scripts to reproduce the results. All scripts source code/common.R, which defines shared parameters, themes, and utility functions.
 
