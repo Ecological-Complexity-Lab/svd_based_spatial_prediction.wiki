@@ -7,7 +7,7 @@ Open the R project file (softimpute.Rproj) in the main repository folder. This w
 
 # Scripts
 
-## Abramov_et_al_spatial_prediction_analysis.R
+## Main analysis (`Abramov_et_al_spatial_prediction_analysis.R`)
 
 ### Description
 This script contains the main code producing the results in the paper.
@@ -26,29 +26,34 @@ emln dataset no. 60: dataset of plant-pollinator interactions collected in the c
 `results/predictions_island_scale.rds`: the results of the link prediction. Used for further analysis in the same scripts as well as in other scripts
 
 **Plots** (saved to `results/paper_figs/`):
-  
-  | File | Figure |
-  |------|--------|
-  | `island_heatmap_f05.pdf` | Fig. 2c |
-  | `hist_f05a_legend_bottom.pdf` | Fig. 2d |
-  | `missing_interactions_degree2.pdf` | Fig. 3 (composite: panels a, b, c) |
-  | `map_missing_links_merged.pdf` | Fig. 3a (individual panel) |
-  | `pie_chart.pdf` | Fig. 3b (individual panel) |
-  | `degree_unobserved_links.pdf` | Fig. 3c (individual panel) |
-  | `isl_jaccard_distance.pdf` | Fig. 4 |
-  | `pr_roc.pdf` | Fig. S11 |
-  | `roc_curve.pdf` | Fig. S12 |
-  | `predicted_original.png` | Fig. S13 |
-  | `degree_occurrence.pdf` | Fig. S14 |
-  | `local_degree_predicted_links.pdf` | Fig. S15 |
-  | `degree_binning.pdf` | Fig. S16 |
-  | `plant_island_degree.pdf` | Fig. S17 |
-  | `netdensity_f05_nnse.pdf` | Fig. S18 |
-  | `netsize_f05_nnse.pdf` | Fig. S19 |
+#### Main figures
+| File | Figure |
+|------|--------|
+| `subset_heatmap_hist_v2.pdf` | Fig. 2  (composite: panels a,b from subset analysis, panels c, d from main)|
+| `island_heatmap_f05.pdf` | Fig. 2c |
+| `hist_f05a_legend_bottom.pdf` | Fig. 2d |
+| `missing_interactions_degree2.pdf` | Fig. 3 (composite: panels a, b, c) |
+| `map_missing_links_merged.pdf` | Fig. 3a (individual panel) |
+| `pie_chart.pdf` | Fig. 3b (individual panel) |
+| `degree_unobserved_links.pdf` | Fig. 3c (individual panel) |
+| `isl_jaccard_distance.pdf` | Fig. 4 |
+
+#### Supplementary figures
+| File | Figure |
+|------|--------|
+| `pr_roc.pdf` | Fig. S11 |
+| `roc_curve.pdf` | Fig. S12 |
+| `predicted_original.png` | Fig. S13 |
+| `degree_occurrence.pdf` | Fig. S14 |
+| `local_degree_predicted_links.pdf` | Fig. S15 |
+| `degree_binning.pdf` | Fig. S16 |
+| `plant_island_degree.pdf` | Fig. S17 |
+| `netdensity_f05_nnse.pdf` | Fig. S18 |
+| `netsize_f05_nnse.pdf` | Fig. S19 |
 
 ***
 
-## k_swap.R
+## k sensitivity analysis (`k_swap.R`)
 
 ### Description
 Sensitivity analysis examining how the choice of the maximum number of latent dimensions (k) and regularization parameter (lambda) affects predictive performance.
@@ -65,7 +70,7 @@ Sensitivity analysis examining how the choice of the maximum number of latent di
   
 ***
 
-## site_scale_spatial_prediction_analysis.R
+## Scale analysis (`site_scale_spatial_prediction_analysis.R`)
 
 ### Description
 This script applies the same SVD-based link prediction pipeline at the site scale (finer spatial resolution within islands) and compares predictive performance across scales.
@@ -96,7 +101,7 @@ It contains:
 
 ***
 
-## subset_analysis_comparison.R
+## Subset analysis (`subset_analysis_comparison.R`)
 
 ### Description
 This script compares prediction quality when using the full species pools of auxiliary (A) and target (P) networks versus subsetting to only the species they share. Results form panels a and b of Fig. 2.
@@ -116,9 +121,9 @@ This script compares prediction quality when using the full species pools of aux
   
 ***
 
-  ## alternative_link_withholding_strategies.R
+## Alternative link withholding strategies (`alternative_link_withholding_strategies.R`)
   
-  ### Description
+### Description
 This script examines three alternatives to the random link withholding strategy used in the main code:
 1. **Positive degree effect**: generalist species (high degree) are preferentially withheld.
 2. **Negative degree effect**: specialist species (low degree) are preferentially withheld.
@@ -139,7 +144,7 @@ For each strategy, the optimal classification threshold is selected data-adaptiv
 
 ***
 
-## temporal_analysis_clean_version.R
+## Temporal host-parasite analysis (`temporal_analysis_clean_version.R`)
   
 ### Description
 This script applies the SVD-based link prediction framework to a temporal host–parasite network, treating different sampling years as network layers. It demonstrates the generalisability of the framework beyond spatial plant–pollinator systems. It contains:
