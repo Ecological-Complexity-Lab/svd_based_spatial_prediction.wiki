@@ -38,6 +38,8 @@ emln dataset no. 60: dataset of plant-pollinator interactions collected in the c
 | `degree_unobserved_links.pdf` | Fig. 3c (individual panel) |
 | `isl_jaccard_distance.pdf` | Fig. 4 |
 
+An interactive version of Figure 3, with full species labels, information, and threshold controls, is available at https://ecological-complexity-lab.github.io/svd_based_spatial_prediction/
+
 #### Supplementary figures
 | File | Figure |
 |------|--------|
