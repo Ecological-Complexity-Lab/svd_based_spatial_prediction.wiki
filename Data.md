@@ -4,7 +4,7 @@ The data used in the paper comes from two case studies.
 
 ## Main Case study: Plant–pollinator networks across the Canary Islands
   
-Data from [Trøjelsgaard et al. 2015](http://pjordanolab.ebd.csic.es/pdfs/Tr%C3%B8jelsgaard_etal_2015_PRSB.pdf), accessed in the main analysis, site-scale, and subset analysis scripts.
+Data from [Trøjelsgaard et al. 2015](https://doi.org/10.1098/rspb.2014.2925), accessed in the main analysis, site-scale, and subset analysis scripts.
 
 ### 1. Interaction networks
 Count of observations for each plant–pollinator interaction recorded at a given site. The dataset is not saved in this repository: it is loaded directly using the `emln` R package data interface (dataset no. 60).
