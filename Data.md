@@ -20,7 +20,7 @@ Geographic distances (in meters) between each pair of sites in the study. Taken 
 
 ## Additional case study: Temporal host–parasite networks
   
-Data from [Krasnov et al. 2010](https://doi.org/10.1111/j.1600-0706.2009.17902.x), [Pilosof et al. 2013] (https://besjournals.onlinelibrary.wiley.com/doi/10.1111/1365-2656.12090) accessed in the temporal host–parasite analysis script.
+Data from [Krasnov et al. 2010](https://doi.org/10.1111/j.1600-0706.2009.17902.x), [Pilosof et al. 2013](https://besjournals.onlinelibrary.wiley.com/doi/10.1111/1365-2656.12090) accessed in the temporal host–parasite analysis script.
 
 ### 1. 41559_2017_BFs415590170101_MOESM36_ESM.xlsx
 Host–parasite interaction data recording the number of parasite individuals collected from each host species across multiple sampling years. Each row represents one host individual, and columns represent parasite species. Used to construct year-specific interaction matrices.
